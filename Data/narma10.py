@@ -1,5 +1,4 @@
 import numpy as np
-import matplotlib.pyplot as plt
 
 # u(t): input (0 - 0.5)
 # y(t): target output 
@@ -17,17 +16,6 @@ def NARMA10(n_samples, seed = 42):
         y[t + 1] = (0.3*y[t] + 0.05*y[t]*np.sum(y[t-9:t+1]) + 1.5*u[t-9]*u[t]+ 0.1)
 
     return u, y
-
-
-def visualise_NARMA10(n_samples):
-    """Simple visualisation of the NARMA10 equation"""
-    
-    u, y = NARMA10(n_samples)
-
-
-    plt.plot(u)
-    plt.plot(y)
-    plt.show()
 
 
 
